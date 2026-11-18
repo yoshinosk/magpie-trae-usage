@@ -1,0 +1,31 @@
+*.tmp
+*.log
+node_modules/
+coverage/
+
+# local magpie data that must never be committed
+usage.jsonl
+usage.jsonl.*.bak-*
+plugins.json
+providers.json
+settings.json
+
+# decrypted Trae copies and cached keys
+trae-usage/
+*.db-wal
+*.db-shm
+
+# if a runtime artifact is ever copied into the tree instead of the cache
+*.db
+*.db.tmp-*
+database.db
+keys.json
+imported.json
+*.bak-*
+
+# editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

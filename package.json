@@ -1,0 +1,63 @@
+{
+  "name": "magpie-trae-usage",
+  "version": "0.0.1",
+  "description": "Merges the new Trae CN client's local token usage into magpie's Usage → Requests and Sessions, one record per model call. A gateway hook, no page; it reads only token counts and names from Trae's local database.",
+  "type": "module",
+  "files": [
+    "trae-usage.hooks.mjs",
+    "lib",
+    "tools",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "gateway-hook",
+    "trae",
+    "tokens",
+    "usage",
+    "sessions",
+    "sqlcipher"
+  ],
+  "license": "MIT",
+  "author": "Yoshino <yoshinosk@163.com> (https://github.com/yoshinosk)",
+  "homepage": "https://github.com/yoshinosk/magpie-trae-usage#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yoshinosk/magpie-trae-usage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yoshinosk/magpie-trae-usage/issues"
+  },
+  "engines": {
+    "magpie": ">=0.1.1273",
+    "node": ">=22.5.0"
+  },
+  "magpie": {
+    "name": "Trae usage",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8IS0tIHRyYWUtdXNhZ2U6IFRyYWUncyBvd24gbWFyayAodGhlIGdseXBoIG1hZ3BpZSBidW5kbGVzIGFzIGljb25zL3RyYWUuc3ZnLAogICAgICAgYWxzbyB1c2VkIGJ5IHRoZSBjb21tdW5pdHkgVHJhZSBwcm92aWRlciBwbHVnaW4pLiBNb25vY2hyb21lIG9uIGEKICAgICAgIG5lYXItYmxhY2sgdGlsZSwgYmVjYXVzZSBUUkFFJ3MgaWRlbnRpdHkgaXMgYmxhY2sgYW5kIHdoaXRlOyB0aGUgaG9sbG93CiAgICAgICBmcmFtZSBhbmQgdHdvIGNoZXZyb25zIHN0YXkgbGVnaWJsZSBkb3duIHRvIDE2IHB4LiAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBkMGQwZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDggOCkgc2NhbGUoMikiPgogICAgPHBhdGggZmlsbD0iI2ZmZmZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjQgMjAuNTQxSDMuNDI4di0zLjQyNkgwVjMuNGgyNFYyMC41NHpNMy40MjggMTcuMTE1aDE3LjE0NFY2LjgyN0gzLjQyOHYxMC4yODh6bTguNTczLTUuMTk2bC0yLjQyNSAyLjQyNC0yLjQyNC0yLjQyNCAyLjQyNC0yLjQyNCAyLjQyNSAyLjQyNHptNi44NTctLjAwMWwtMi40MjQgMi40MjMtMi40MjUtMi40MjMgMi40MjUtMi40MjUgMi40MjQgMi40MjV6Ii8+CiAgPC9nPgo8L3N2Zz4K",
+    "hooks": "./trae-usage.hooks.mjs",
+    "options": {
+      "enabled": true,
+      "intervalMinutes": 5,
+      "processName": "Trae CN.exe",
+      "sourcePath": "",
+      "agent": "trae-cn",
+      "provider": "trae-cn",
+      "host": "api.trae.cn",
+      "includeDeleted": true
+    }
+  },
+  "scripts": {
+    "test": "bun test",
+    "tool:rewrite": "node tools/rewrite-trae-rows.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

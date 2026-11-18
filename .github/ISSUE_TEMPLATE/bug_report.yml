@@ -1,0 +1,75 @@
+name: Bug report
+description: The importer does not run, imports the wrong numbers, or writes to the wrong place.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Do not paste a database key, a decrypted database, or your `usage.jsonl`.**
+        For a key leak, a path that escapes the cache folder, or anything network-related, use
+        [private reporting](../security/policy) instead of this form.
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From package.json, or the version magpie's Plugins page shows.
+      placeholder: "0.0.1"
+    validations:
+      required: true
+  - type: input
+    id: magpie
+    attributes:
+      label: magpie version
+      placeholder: "0.1.x"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it go wrong?
+      options:
+        - No rows appear at all
+        - Rows appear but the numbers look wrong
+        - "`no source` / `no database key` in magpie's log"
+        - Sessions page / transcript
+        - Upgrade or duplicate rows
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the relevant `[trae-usage]` lines from magpie's log, with any paths redacted.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Plugin options
+      description: The Options JSON you set, with `sourcePath` redacted if it is personal.
+      render: json
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I read the Troubleshooting section of the README.
+          required: true
+        - label: Trae CN was running when the import should have happened.
+          required: false
+        - label: I removed all keys, databases and usage logs from this report.
+          required: true

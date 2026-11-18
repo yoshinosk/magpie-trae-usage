@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/yoshinosk/magpie-trae-usage/security/policy
+    about: Report a key leak, path escape, or anything network-related privately.
+  - name: magpie itself
+    url: https://usemagpie.ai
+    about: Bugs in magpie's Usage or Sessions views belong in magpie's own project, not this plugin.
